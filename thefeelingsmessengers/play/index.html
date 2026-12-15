@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Build the Bridge: a Feelings Messengers puzzle game</title>
+<meta name="description" content="A small puzzle and matching game with Leo and the eight Feelings Messengers.">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to the game</a>
+
+<main id="app">
+
+  <!-- TITLE -->
+  <section id="s-title" class="screen title" aria-labelledby="t-h1">
+    <div class="title-art" aria-hidden="true">
+      <img class="cover-tilt" src="img/cover-sm.jpg" alt="" width="480" height="600">
+      <img class="leo-pop" src="img/leo.jpg" alt="" width="600" height="600">
+    </div>
+    <div class="title-copy">
+      <span class="kicker">The Feelings Messengers</span>
+      <h1 id="t-h1">Build the Bridge</h1>
+      <p class="lede">Mend the pictures. Match the Messengers. Help Leo cross the bridge.</p>
+      <div class="btn-col">
+        <button class="btn btn-gold btn-xl" data-go="map">Play</button>
+        <button class="btn btn-ghost" data-go="workshop">Free play workshop</button>
+      </div>
+      <div class="mini-row">
+        <button class="btn-mini" id="sound-title" aria-pressed="true">Sound: on</button>
+        <button class="btn-mini" data-open="grownups">For grown-ups</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="s-map" class="screen map" hidden aria-labelledby="m-h">
+    <header class="bar">
+      <button class="btn-round" data-go="title" aria-label="Back to the title screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 id="m-h">The Bridge</h2>
+      <button class="btn-round" id="sound-map" aria-pressed="true" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="waves" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </header>
+    <p class="map-sub" id="map-sub"></p>
+    <ol class="planks" id="planks"></ol>
+    <div class="map-foot">
+      <button class="btn btn-ghost" data-go="workshop">Free play workshop</button>
+    </div>
+  </section>
+
+  <!-- WORKSHOP -->
+  <section id="s-workshop" class="screen shop" hidden aria-labelledby="w-h">
+    <header class="bar">
+      <button class="btn-round" data-go="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 id="w-h">Free play workshop</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="shop-body">
+      <fieldset class="seg" id="w-mode">
+        <legend>What would you like to play?</legend>
+        <label><input type="radio" name="wmode" value="swap" checked><span>Picture puzzle</span></label>
+        <label><input type="radio" name="wmode" value="memory"><span>Match the cards</span></label>
+      </fieldset>
+      <fieldset class="pics" id="w-pics">
+        <legend>Pick a picture</legend>
+        <div class="pic-grid" id="pic-grid"></div>
+      </fieldset>
+      <fieldset class="seg" id="w-size">
+        <legend>How tricky?</legend>
+        <label><input type="radio" name="wsize" value="0" checked><span>Easy</span></label>
+        <label><input type="radio" name="wsize" value="1"><span>Medium</span></label>
+        <label><input type="radio" name="wsize" value="2"><span>Tricky</span></label>
+      </fieldset>
+      <div class="btn-col row">
+        <button class="btn btn-gold btn-xl" id="w-go">Start</button>
+        <button class="btn btn-ghost" id="w-surprise">Surprise me</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="s-play" class="screen play" hidden aria-labelledby="p-title">
+    <header class="bar">
+      <button class="btn-round" id="p-back" aria-label="Back to the bridge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="bar-title">
+        <h2 id="p-title"></h2>
+        <p id="p-sub"></p>
+      </div>
+      <button class="btn-round" id="sound-play" aria-pressed="true" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="waves" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="stage" id="stage">
+      <div class="board-wrap" id="board-wrap"></div>
+    </div>
+    <p class="tip" id="p-tip" aria-live="polite"></p>
+    <div class="tools" id="p-tools"></div>
+    <div class="sr-only" id="live" aria-live="polite" role="status"></div>
+  </section>
+
+</main>
+
+<!-- WIN -->
+<div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="win-h">
+  <div class="card win-card">
+    <div class="win-pic"><img id="win-img" src="" alt=""></div>
+    <h2 id="win-h">Great job!</h2>
+    <div class="stars" id="win-stars" aria-label=""></div>
+    <p class="win-say" id="win-say"></p>
+    <div class="btn-col row">
+      <button class="btn btn-gold" id="win-next">Next</button>
+      <button class="btn btn-ghost" id="win-again">Play again</button>
+      <button class="btn btn-ghost" id="win-map">The bridge</button>
+    </div>
+  </div>
+</div>
+
+<!-- GROWN-UPS -->
+<div class="modal" id="grownups" hidden role="dialog" aria-modal="true" aria-labelledby="g-h">
+  <div class="card g-card">
+    <h2 id="g-h">For grown-ups</h2>
+    <p>This is a small puzzle and matching game for children about 5 to 8, best played together or with a grown-up close by. It uses art from the Feelings Messengers stories.</p>
+    <ul>
+      <li>It runs entirely in this browser page. It has no accounts, no ads, no purchases and no tracking, and it asks for no names or personal details.</li>
+      <li>Stars are remembered only on this device, using the browser's own storage. You can erase them below at any time.</li>
+      <li>Nothing is ever timed against the child. Hint buttons are free and unlimited, so a puzzle can always be finished.</li>
+      <li>Sound is made by the page itself, begins only after a tap, and can be switched off with the speaker button.</li>
+      <li>To play with the keyboard: Tab to a piece or card, press Enter or Space to pick it up, then Tab to another and press Enter or Space again.</li>
+    </ul>
+    <div class="btn-col row">
+      <button class="btn btn-ghost" id="g-clear">Erase saved stars</button>
+      <a class="btn btn-ghost" id="g-home" href="../index.html" target="_top">Back to the Feelings Messengers site</a>
+      <button class="btn btn-gold" id="g-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<noscript><p class="noscript">This game needs JavaScript. Please turn it on in your browser to play.</p></noscript>
+<script src="game.js"></script>
+</body>
+</html>
