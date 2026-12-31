@@ -317,3 +317,24 @@ details.faq div{padding-bottom:1rem}
 .band.dark .soon-cover img{border-color:var(--gold-2)}
 .soon-cover .badge{position:absolute;top:-12px;left:-8px;transform:rotate(-5deg);font-size:1.05rem;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
 .soon-cover p{margin:.9rem 0 0;font-family:var(--display);font-size:1.3rem;color:inherit}
+
+/* Book label chip, coloring pages, pull quotes */
+.label-chip{display:inline-block;margin-left:.35rem;font-family:var(--display);font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.8px;background:var(--c,#2754c5);color:#fff;padding:.25rem .75rem;border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);vertical-align:middle}
+.shelf .meta .label-chip{display:table;margin:.4rem 0 0;font-size:.8rem;padding:.1rem .6rem}
+.color-grid{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.color-grid li{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);padding:.7rem;display:flex;flex-direction:column;gap:.5rem}
+.color-grid .pic{display:block}
+.color-grid img{width:100%;height:auto;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.color-grid .cap{display:flex;flex-direction:column;line-height:1.2}
+.color-grid .cap b{font-family:var(--display);font-size:1.2rem;color:var(--c)}
+.color-grid .cap span{font-weight:700;font-size:.95rem}
+.color-grid .dl{font-family:var(--display);font-weight:700;color:var(--ink);margin-top:auto}
+.pulls{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1.4rem}
+.pull{margin:0;background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);padding:1.3rem 1.2rem}
+.pull blockquote{margin:0;font-family:var(--hand,var(--display));font-size:1.6rem;line-height:1.2}
+.pull figcaption{margin-top:.8rem;font-weight:700;font-size:.95rem}
+
+.color-grid .pic.locked{position:relative}
+.color-grid .pic.locked img{filter:blur(2.5px) grayscale(.2);opacity:.85}
+.color-grid .pic.locked::after{content:"Grown-up email";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:700;padding:.3rem .8rem;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.done-links{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-weight:800}
